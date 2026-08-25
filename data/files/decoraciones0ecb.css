@@ -1,0 +1,221 @@
+/* decoraciones.css
+   Decoraciones modulares con PNG conservando su color original
+
+   Uso típico:
+   <div class="decoracion-anchor" style="height:0;">
+     <div class="decoracion decoracion-izquierda-h-nv reloj-p"
+       style="--decor-src:url('...'); --decor-w:38vw; --decor-top:-10vw; --decor-left:3vw; --decor-rot:20deg;">
+     </div>
+   </div>
+*/
+
+/* ===========================
+   BASE
+   =========================== */
+
+.decoracion{
+  position: absolute;
+  pointer-events: none;
+  z-index: var(--decor-z, 1);
+
+  /* Tamaño */
+  width: var(--decor-w, 40vw);
+  height: var(--decor-h, var(--decor-w, 40vw));
+
+  /* Posición (se define por clase y/o inline) */
+  top: var(--decor-top, auto);
+  bottom: var(--decor-bottom, auto);
+  left: var(--decor-left, auto);
+  right: var(--decor-right, auto);
+
+  /* Imagen (la manda el HTML) */
+  background-image: var(--decor-src);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+
+  opacity: var(--decor-opa, 1);
+
+  /* ✅ Transform final: JS anima --decor-tx y --decor-rot
+     y aquí mantenemos flips sin que GSAP los pise */
+  /* ✅ Transform final: JS anima --decor-tx y --decor-ty y --decor-rot */
+  transform:
+    translateX(calc(var(--decor-center, 0%) + var(--decor-tx, 0vw)))
+    translateY(var(--decor-ty, 0vw))
+    rotate(var(--decor-rot, 0deg))
+    scale(var(--decor-s, 1))
+    scaleX(var(--decor-flipx, 1))
+    scaleY(var(--decor-flipy, 1));
+
+
+  transform-origin: center;
+  will-change: transform, opacity; /* suaviza */
+}
+
+/* ===========================
+   ANCLA LOCAL
+   =========================== */
+
+.decoracion-anchor{
+  position: relative;          /* 🔥 esto ancla */
+  width: 100%;
+  height: var(--anchor-h, 0px);/* por default no ocupa espacio */
+  pointer-events: none;
+  z-index: var(--anchor-z, 1);
+}
+
+.decoracion-anchor .decoracion{
+  position: absolute;
+}
+
+/* ===========================
+   POSICIONAMIENTO POR LADO
+   =========================== */
+
+/* IZQUIERDA (por default top+left) */
+.decoracion-izquierda-nh-v,
+.decoracion-izquierda-nh-nv,
+.decoracion-izquierda-h-v,
+.decoracion-izquierda-h-nv{
+  left: var(--decor-left, -6vw);
+  top: var(--decor-top, -6vw);
+}
+
+/* DERECHA (por default bottom+right) */
+.decoracion-derecha-nh-v,
+.decoracion-derecha-nh-nv,
+.decoracion-derecha-h-v,
+.decoracion-derecha-h-nv{
+  right: var(--decor-right, -6vw);
+  bottom: var(--decor-bottom, -6vw);
+}
+
+/* =========================================================
+   ATRAS-APARECER
+   - Centra horizontalmente (left:50% + translateX(-50%))
+   - La altura la controlas con --decor-top (relativo al anchor)
+   Nota: úsalo SIN clases izquierda/derecha para evitar conflictos.
+   ========================================================= */
+
+.decoracion.atras-aparecer{
+  left: 50%;
+  right: auto;
+  bottom: auto;
+  top: var(--decor-top, 0vw);
+  --decor-center: -50%;
+}
+
+
+/* ===========================
+   ORIENTACION (FLIPS)
+   h  = normal horizontal
+   nh = flip horizontal
+   v  = normal vertical
+   nv = flip vertical
+   =========================== */
+
+/* Horizontal: normal */
+.decoracion-izquierda-h-v,
+.decoracion-izquierda-h-nv,
+.decoracion-derecha-h-v,
+.decoracion-derecha-h-nv{
+  --decor-flipx: 1;
+}
+
+/* Horizontal: flip */
+.decoracion-izquierda-nh-v,
+.decoracion-izquierda-nh-nv,
+.decoracion-derecha-nh-v,
+.decoracion-derecha-nh-nv{
+  --decor-flipx: -1;
+}
+
+/* Vertical: normal */
+.decoracion-izquierda-nh-v,
+.decoracion-izquierda-h-v,
+.decoracion-derecha-nh-v,
+.decoracion-derecha-h-v{
+  --decor-flipy: 1;
+}
+
+/* Vertical: flip */
+.decoracion-izquierda-nh-nv,
+.decoracion-izquierda-h-nv,
+.decoracion-derecha-nh-nv,
+.decoracion-derecha-h-nv{
+  --decor-flipy: -1;
+}
+
+/* ===========================
+   (Opcional) OVERLAY GLOBAL
+   =========================== */
+
+.decoraciones-global{
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ==========================
+   CADENA INFINITA (sin scrolltrigger)
+   - cadena-infinita-px: derecha -> izquierda
+   - cadena-infinita-nx: izquierda -> derecha
+   Vars:
+   --decor-src:     url(...)   (img1)
+   --cadena-src2:   url(...)   (img2 opcional)
+   --cadena-w1:     18vw       (ancho img1)
+   --cadena-w2:     18vw       (ancho img2)
+   --cadena-gap:    -2vw       (distancia; negativo = encimar)
+   --cadena-stepy:  1vw        (escalera alternada)
+   ========================== */
+
+.decoracion.cadena-infinita-px,
+.decoracion.cadena-infinita-nx{
+  background: none !important;
+  overflow: visible;
+}
+
+.decoracion.cadena-infinita-px .cadena-track,
+.decoracion.cadena-infinita-nx .cadena-track{
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;   /* el tamaño real lo da el contenido */
+  height: 1px;
+  will-change: transform;
+}
+
+.decoracion.cadena-infinita-px .cadena-item,
+.decoracion.cadena-infinita-nx .cadena-item{
+  position: absolute;
+  left: 0;
+  top: 0;
+
+  width: var(--item-w);
+  height: var(--item-w); /* solo usamos W */
+
+  background-image: url('flor_guinda3.png');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+
+  will-change: transform;
+}
+
+/* ==========================
+   VUELO (scroll diagonal)
+   - vuelo-px: izq/abajo -> der/arriba
+   - vuelo-nx: der/abajo -> izq/arriba
+   Nota: position:fixed para volar sobre el viewport
+   ========================== */
+
+.decoracion.vuelo-px,
+.decoracion.vuelo-nx{
+  position: fixed;
+  left: 0;
+  top: 0;
+}
+.vuelo-marker{
+  height: 1px;
+}

@@ -1,0 +1,60 @@
+:root {
+  --preview-width: 100vw;
+  --preview-height: 100svh;
+  --preview-scale: 1;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  background: var(--color-fondo);
+}
+
+.phone-preview-shell {
+  position: relative;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.phone-preview-stage {
+  position: relative;
+  width: 100%;
+  transform-origin: top center;
+}
+
+body.desktop-phone-preview {
+  background:var(--color-fondo);
+  padding: 18px 0 28px;
+}
+.icono-img{
+  width: 70%;;
+}
+
+body.desktop-phone-preview .phone-preview-shell {
+  width: var(--preview-width);
+  max-width: var(--preview-width);
+  min-height: var(--preview-height);
+  border-radius: 34px;
+  overflow: hidden;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.20),
+    0 8px 20px rgba(0, 0, 0, 0.10);
+  background: #f7f1eb;
+}
+
+body.desktop-phone-preview .phone-preview-stage {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%) scale(var(--preview-scale));
+}
+
+body.desktop-phone-preview .contenido {
+  min-height: calc(100vw * 16 / 9);
+}

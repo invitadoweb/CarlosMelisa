@@ -1,0 +1,150 @@
+/* ESTILO BC GUINDA*/
+:root {
+    --vw-phone: 1vw;
+
+    /* COLORES PREDEFINIDOS */
+    --color-dorado: linear-gradient(135deg, #c48602,#e7b62e,#d29410, #e0b132, #d99709);
+    --color-dorado-claro: linear-gradient(135deg, #C29118,#FEFB34,#FCD429, #F6CD26, #C29118);
+    --color-plata: linear-gradient(135deg, #818181, #dcdcdc,#a3a3a3, #cfcfcf,#858585);
+    --color-lila: linear-gradient(135deg, #b579b5, #d6a5d6,#bb77bb,#d7a0d7, #bb81bb);
+    --color-verde-esmeralda: linear-gradient(135deg, #1db54f, #58c65c,#118d15,#69c36c, #3bab40);
+    --color-rosa-fucsia: linear-gradient(135deg, #f02a7d, #ff63b1,#d75294,#fc6fb6, #d36bb4);
+    --color-rosa-pastel: linear-gradient(135deg, #f6a6b9,#ffc0ce,#faabbd, #fdcdda, #ec9ab5);
+    --color-azul-celeste: linear-gradient(135deg, #77c7e6,#9fd9f0,#4eabcf, #ADD8E6, #69cfdc);
+    --color-azul-marino: linear-gradient(135deg, #000080, #143084,#0f2080, #0d2479,#06066c);
+    --color-rojo: linear-gradient(135deg, #ba1f1f,#c65454,#b52727, #eb4a4a, #B22222);
+}
+
+
+:root {
+  --separacion: 9%;
+  --color-principal:#60000f;
+  --color-fondo: rgb(96, 0, 15);
+  --fondo: url(../../Fondos/beige_rojo.png);
+
+  --dec-src: url(./);
+
+  /* SOBRE */
+  /* --sello-color:hue-rotate(90deg) saturate(80%) brightness(70%); */
+  --sello-color:hue-rotate(0deg) saturate(100%) brightness(100%);
+  color: rgb(35, 51, 25); /* <-- Muestra */
+  --sobre-color-rgb: 255, 255, 255;
+  --sobre-sello-text-color: rgb(255, 255, 255);
+  --sobre-sello-font-size-vw: calc(var(--vw-phone) * 8.5);
+  --texto-toca-color:rgb(0, 0, 0);
+  --sello-fuente:"Updock", cursive;
+
+  /* HERO */
+  --hero-degradado:
+    linear-gradient(
+      to top,
+      rgba(255, 190, 190, 0.8) 0%,
+      rgba(0, 0, 0, 0.7) 20%,
+      rgba(0, 0, 0, 0.35) 45%,
+      rgba(0, 0, 0, 0) 75%
+    );
+  --hero-nombre-fuente: "Updock", cursive;
+  --hero-texto-color: rgb(255, 255, 255);
+
+    /* SUBTITULOS */
+  --subtitulos-size:calc(var(--vw-phone) * 4.5);
+  --subtitulos-espacio-letras: calc(var(--vw-phone) * 0.2);
+  /* 
+  MAYÚSCULAS: uppercase
+  Capitalizadas: capitalize
+  Normal: none
+  */ 
+  --subtitulos-formato:uppercase;
+  --subtitulos-fuente: "DM Serif Text", serif;
+  --subtitulos-color:var(--color-principal);
+
+  /* TEXTOS */
+  --textos:calc(var(--vw-phone) * 5);
+  --textos-fuente:"Newsreader", serif;  
+  --textos-color: #41000a;
+  --textos-weight:500;
+  --ancho-seccion: 70%;
+  --seccion-boda-wide-padding: 9vw 6vw 11vw;
+  --seccion-boda-wide-margin-top: clamp(-480px, -17svh, -510px);
+  --seccion-boda-wide-margin-bottom: clamp(-150px, -14svh, -90px);
+  --seccion-boda-wide-padding-landscape: 8vw 6vw 10vw;
+  --seccion-boda-wide-margin-top-landscape: clamp(-800px, -18svh, -625px);
+  --seccion-boda-wide-margin-bottom-landscape: var(--seccion-boda-wide-margin-bottom);
+
+
+  /* UBICACIONES */
+  --locacion-size:calc(var(--vw-phone) * 9);
+  --locacion-fuente: "Carattere", cursive;
+  --lugar:calc(var(--vw-phone) * 4.5);
+  --lugar-fuente: "Newsreader", serif;
+  --direccion:calc(var(--vw-phone) * 4);
+  --hora:calc(var(--vw-phone) * 5);
+  --hora-fuente: "DM Serif Text", serif;
+  --papel-color: #60000f;
+  --papel-sombra: 0 calc(var(--vw-phone) * 1.5) calc(var(--vw-phone) * 4) rgba(70, 1, 7, 0.6);
+  --ubicacion-texto-color: #ffffff;
+  --boton-ubicacion-texto-color: #60000f;
+  --boton-ubicacion-color: #ffffff;
+
+  /* POLAROID */
+  --polaroid-borde:#ffffff;
+
+  /* BOTON */
+  --boton:calc(var(--vw-phone) * 3);
+  --boton-weight:600;
+  --boton-color:#60000f;
+  --boton-texto-color:rgb(255, 255, 255);
+
+  /* INPUT */
+  --input-borde-color:#60000f;
+  --input-fondo-color:#ffffff;
+  --input-texto-color:#60000f;
+  --input-placeholder-color: #60000f;
+
+  /* BOCINA */
+  --bocina-tamanio: calc(var(--vw-phone) * 12);
+  --bocina-posicion: calc(var(--vw-phone) * 4);
+  --bocina-fondo: rgba(255, 255, 255, 0.6);
+  --icono-bocina-color: var(--color-principal);
+
+  /* ITINERARIO */
+  --itinerario-color: #60000f;
+  --itinerario-texto-color: #60000f;
+  --ancho-itinerario: calc(var(--vw-phone) * 5);
+  --altura-itinerario: calc(var(--vw-phone) * 20);
+  --itinerario-evento-font-size: calc(var(--vw-phone) * 5);
+  --itinerario-hora-font-size: calc(var(--vw-phone) * 4);
+  --icono-itinerario-size: calc(var(--vw-phone) * 10);
+  --icono-itinerario-color: var(--boton-texto-color);
+  --itinerario-circulo-color:var(--itinerario-color);
+  --itinerario-circulo-size:calc(var(--vw-phone) * 18);
+  --itinerario-icono-centro: var(--itinerario-color);
+  --itinerario-circulo-centro: rgb(255, 255, 255);
+  --itinerario-icono-centro-size: calc(var(--vw-phone) * 7);
+  --itinerario-icono-centro-mb:-9%;
+  --itinerario-linea-color:var(--itinerario-color);
+
+  /* ICONOS */
+  --icono-inv-color: var(--subtitulos-color);
+  --icono-inv-size: calc(var(--vw-phone) * 12.3);
+
+  /* FOOTER */
+  --footer-texto-color:var(--boton-texto-color);
+  --footer-color: var(--boton-color);
+  --footer-font-size:calc(var(--vw-phone) * 4);
+
+  /* SOMBRA */
+  --textos-shadow: rgba(253, 242, 234, 0.7);
+  --iconos-shadow-color: rgba(70, 1, 7, 0.9);
+  --iconos-shadow: drop-shadow(0px calc(var(--vw-phone) * 0.45) calc(var(--vw-phone) * 1.05) var(--iconos-shadow-color));
+  --v0s: calc(var(--vw-phone) * 0.2);
+  --v1s: calc(var(--vw-phone) * 0.2);
+  --v2s: calc(var(--vw-phone) * -0.2);
+  --ves: calc(var(--vw-phone) * 0.5); /* DIFUMINADO */
+  --shadow-color: var(--textos-shadow);
+
+  --icon-shadow-color: rgba(253, 242, 234, 0.7);
+  --icon-shadow-blur: 0.1vw;
+  --icon-shadow-offset-y: 0.3vw;
+  --icon-shadow-scale: 1.04;
+}

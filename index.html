@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestra Boda Carlos & Melisa</title>
+
+
+
+    <!-- Meta tags para redes sociales -->
+    <meta property="og:title" content="Nuestra Boda Carlos & Melisa">
+    <meta property="og:description" content="¡Te invito a celebrar conmigo este día tan especial!">
+    <meta property="og:image" content="https://invitadoweb.github.io/CarlosMelisa/f.png">
+    <meta property="og:url"   content="https://invitadoweb.github.io/CarlosMelisa">
+    <meta property="og:type"  content="website">
+
+
+
+
+  <link href="https://fonts.googleapis.com/css2?family=Carattere&amp;family=DM+Serif+Text:ital@0;1&amp;family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;family=Parisienne&amp;family=Rouge+Script&amp;family=Updock&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="data/set0ecb.css?cache=30">
+  <link rel="stylesheet" href="data/files/scrollHint0ecb.css?cache=30">
+  <link rel="stylesheet" href="data/files/style0ecb.css?cache=30">
+  <link rel="stylesheet" href="data/files/sobreSello0ecb.css?cache=30">
+  <link rel="stylesheet" href="data/files/hero0ecb.css?cache=30">
+  <link rel="stylesheet" href="data/files/novios0ecb.css?cache=30">
+  <link rel="stylesheet" href="data/files/decoraciones0ecb.css?cache=30">  
+
+  <link rel="stylesheet" href="CSS/dinamicDisplay.css">
+  <script defer src="JS/dinamicDisplay.js"></script>
+
+  <!-- GSAP + ScrollTrigger -->
+  <script src="cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+
+  <link rel="stylesheet" href="data/files/phonePreviewec40.css?cache=31">
+  <script defer src="data/files/phonePreviewec40.js?cache=31"></script>
+
+
+</head>
+
+<body data-sobre="true">
+<!-- MARK: DISEÑO -->
+  <!--
+Carlos y Melissa
+C &amp; N
+ -->
+<!-- 
+     <meta property="og:title" content="Nuestra Boda - Carlos y Melissa<?php if (!empty($cantidad)){echo " - ".$cantidad;} ?>">
+     <meta property="og:description" content="<?php if (!empty($cantidad)){echo $cantidad;}else{echo "Luxe Invite Studio";} ?>">
+-->
+
+
+  <div class="phone-preview-shell">
+    <div class="phone-preview-stage">
+      <div class="contenido">
+
+  <!-- scrollHint -->
+  <div id="scroll-hint" class="scroll-hint">
+    <div class="scroll-hint-bg"></div>
+
+    <span>Desliza para continuar</span>
+    <div class="flecha"></div>
+  </div>
+
+
+  <div id="sobre-sello" class="sobre-sello">
+    <!--MARK: PASES -->
+      <!-- TEXTO SUPERIOR -->
+      <!-- <?php if (!empty($cantidad)): ?>
+        <div class="sobre-sello-pase"><?php echo $cantidad; ?></div>
+      <?php endif; ?> -->
+      
+      <!-- FONDO OSCURO DETRÁS DEL SOBRE -->
+      <div class="sobre-sello-overlay"></div>
+
+      <div class="sobre-sello-inner">
+
+        <!-- FONDO (papel translúcido que cubre todo) -->
+        <div class="sobre-sello-fondo"></div>
+        <div class="sobre-sello-triangulo-bottom"></div>
+        <!-- TAPA (triángulo + sello) -->
+        <div class="sobre-sello-tapa">
+
+          <!-- TAPA DE FONDO (BORDE NEGRO) -->
+          <div class="sobre-sello-tapa-shape tapa-back"></div>
+
+          <!-- TAPA PRINCIPAL -->
+          <div class="sobre-sello-tapa-shape tapa-front"></div>
+
+          <div class="sello-sobre">
+            <img src="data/files/sello-sobre.png" alt="Sello de cera">
+            <span class="sello-sobre-text">C &amp; N</span>
+            <div class="sello-hint">Toca para Abrir</div>
+          </div>
+        </div>
+
+      </div>
+  </div>
+
+<!-- https://photoshop-kopona.com/es/page,2,62358-cien-png-petalos-de-flores-en-fondo-transparente.html -->
+  <!-- MARK: FOTO1 -->
+  <section class="hero-card foto-con-degradado-inferior" style="margin-top: 0%;background-image: url('data/album/1.jpg');">
+    <!-- CONTROL DE PÉTALOS (EDITABLE) -->
+    <div
+      class="petalos-config"
+      data-petalos-path="petalos/guinda/"
+      data-petalos-imgs="5"
+      data-petalos-cantidad="14"
+      data-petalos-duracion-min="7.5"
+      data-petalos-duracion-max="22.5"
+      data-petalos-size-min="4.5"
+      data-petalos-size-max="7.5">
+    </div>
+
+    <div class="hero-overlay">
+
+      <div class="hero-initials">C &amp; N</div>
+      
+      <div class="fecha-evento">
+        <div class="fecha-inner">
+
+          <div class="lado lado-izq">
+            <!-- Esto se llenará automáticamente con el día de la semana -->
+            <span class="dia" id="dia-semana"></span>
+          </div>
+
+          <div class="centro">
+            <div class="numero" id="dia-mes">15</div>
+            <div class="anio" id="anio-evento">2026</div>
+          </div>
+
+          <div class="lado lado-der">
+            <!-- El mes también se usa para calcular la fecha -->
+            <span class="mes" id="mes-evento">AGOSTO</span>
+          </div>
+
+        </div>
+      </div>
+
+
+      <div class="hero-countdown">
+        <div class="time-block">
+          <span class="time-number" id="countdown-dias"></span>
+          <span class="time-label">DÍAS</span>
+        </div>
+        <div class="time-block">
+          <span class="time-number" id="countdown-horas"></span>
+          <span class="time-label">HRS</span>
+        </div>
+        <div class="time-block">
+          <span class="time-number" id="countdown-minutos"></span>
+          <span class="time-label">MIN</span>
+        </div>
+        <div class="time-block">
+          <span class="time-number" id="countdown-segundos"></span>
+          <span class="time-label">SEG</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+    <div class="decoracion-anchor" style="height:0;">
+      <div class="decoracion decoracion-izquierda-h-v reloj-n-nx"
+        style="
+          background-image:url('flor_guinda2.png');
+          --decor-w: 40vw;
+          --decor-top: -8vw;   /* ajuste fino relativo al anchor */
+          --decor-left: -22vw;
+          --decor-rot: -10deg;
+          --decor-z: -5;
+        ">
+      </div>
+    </div>           
+
+
+    <div class="decoracion-anchor" style="height:0;--anchor-z: 0;">
+      <div class="decoracion decoracion-derecha-nh-nv reloj-n-px"
+        style="
+          background-image:url('flor_guinda2.png');
+          --decor-w: 40vw;
+          --decor-top: -8vw; /* o usa top si quieres, pero consistente */
+          --decor-right: -22vw;
+          --decor-rot: -10deg;
+        ">
+      </div>
+    </div> 
+
+
+    <div class="decoracion-anchor" style="height:0;--anchor-z: 0;">
+      <div class="decoracion decoracion-izquierda-h-v reloj-n-nx"
+       data-start="top 50%"
+        style="
+          background-image:url('flor_guinda2.png');
+          --decor-w: 40vw;
+          --decor-top: 84vw;   /* ajuste fino relativo al anchor */
+          --decor-left: -22vw;
+          --decor-rot: -10deg;
+        ">
+      </div>
+    </div>     
+
+    <div class="decoracion-anchor" style="height:0;--anchor-z: 0;">
+      <div class="decoracion decoracion-derecha-nh-nv reloj-n-px"
+       data-start="top 50%"
+        style="
+          background-image:url('flor_guinda2.png');
+          --decor-w: 40vw;
+          --decor-top: 84vw; /* o usa top si quieres, pero consistente */
+          --decor-right: -22vw;
+          --decor-rot: -10deg;
+        ">
+      </div>
+    </div> 
+
+
+    <div class="decoracion-anchor" style="height:0; --anchor-z: 0;">
+      <div
+        class="decoracion atras-aparecer atras-aparecer-girar-perpetuo"
+        data-start="top 40%"
+        data-dur="2.6"
+        data-s0="0.55"
+        data-s1="1"
+        data-opa-max="0.15"
+        data-rot0="-35"
+        data-rot1="0"
+        data-spin-dur="100"
+        style="
+          background-image:url('flores_blanco_guinda.png');
+          --decor-w: 80vw;
+          --decor-top: 20vw;
+          --decor-z: -5;
+        ">
+      </div>
+    </div>
+
+
+
+    <!--MARK: NOVIOS -->
+    <section class="seccion-boda">
+      <div class="boda-inner">
+        <h1 class="titulo-boda">Nuestra <span>Boda</span></h1>
+
+        <h2 class="nombres-boda">Carlos y Melissa</h2>
+
+        <!-- ANILLOS EN DIVS COLOR PERSONALIZABLE -->
+        <div class="anillos-wrapper">
+          <div
+            class="anillo anillo-izq icono-inv-novios"
+            data-icono="anillo1">
+          </div>
+
+          <div
+            class="anillo anillo-der icono-inv-novios"
+            data-icono="anillo2">
+          </div>
+        </div>
+
+        <!-- FRASE + ORNAMENTO EN DIV -->
+        <div class="frase-wrapper">
+          <p class="frase-invitacion">
+              Con amor en nuestros corazones y la emoción en el aire,
+               te invitamos a ser testigo de nuestro amor mientras nos
+                unimos en matrimonio. Únete a nosotros para celebrar 
+                este hermoso comienzo
+          </p>
+
+          <div
+            class="ornamento icono-inv-novios"
+            data-icono="ornamento4">
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+
+
+
+    <!-- MARK: PADRES -->
+    <div class="familia aparecer show-p-x">
+        <div class="icono-inv" data-icono="novia-corazon" style="transform:scale(1.3);margin:auto;margin-bottom: 2%;"></div>
+        <h3>
+            Padres de la Novia
+        </h3>        
+        <p class="nombre">
+            Elías Moises Galván Juárez 
+        </p>
+        <p class="nombre">
+            &
+        </p>
+        <p class="nombre">
+            Esperanza Méndez Hernández 
+        </p>
+    </div>
+
+
+    <div class="familia aparecer show-n-x">
+        <div class="icono-inv" data-icono="novio-corazon" style="transform:scale(1.3);margin:auto;margin-bottom: 2%;"></div>
+        <h3>
+            Padres del Novio
+        </h3>        
+        <p class="nombre">
+            Francisco Morales Villarreal 
+        </p>
+        <p class="nombre">
+            &
+        </p>
+        <p class="nombre">
+            Tania Robledo Jiménez
+        </p>
+    </div>
+
+
+
+    <!--MARK: PADRINOS -->
+    <div class="familia aparecer show-p-x">
+        <div class="icono-padrinos" data-icono="boda" style="transform:scale(1.25);margin:auto;margin-bottom: 2%;"></div>
+        <h3>
+            Padrinos de Velación
+        </h3>        
+        <p class="nombre">
+            José Feliciano Hernández 
+        </p>
+        <p class="nombre">
+            &
+        </p>
+        <p class="nombre">
+            María Carolina Escandon Cruz 
+        </p>
+    </div>
+
+
+
+    <!-- MARK: FOTO2 -->
+    <div class="foto-con-degradado" style="margin-top: var(--separacion);">
+      <img class="foto-full aparecer" src="data/album/2.jpg" alt="Imagen" />
+    </div>
+
+    <div class="decoracion-anchor" style="height:0; --anchor-z:0;margin-bottom:18%;margin-top:-17%">
+      <div
+        class="decoracion cadena-infinita-nx"
+        data-start="top 80%"
+        data-speed="2"
+        data-extraVw="140"
+        style="
+          background-image:url('flor_guinda3.png');
+          --cadena-src2:url('flores_blanco_guinda.png');
+
+          --cadena-w1:16vw;
+          --cadena-w2:16vw;
+
+          --cadena-gap:-4vw;
+          --cadena-stepy:1.2vw;
+
+          --decor-top:1vw;
+          --decor-left:-6vw;
+          --decor-z:-5;
+        ">
+      </div>
+    </div>
+
+
+    <!--MARK: MISA -->
+    <a class="ubicacion show" href="https://maps.app.goo.gl/NETRS4DCUrBhgXGx9" style="margin-bottom: 4%;" target="_blank">
+        <div
+            class="hoja-papel hoja-anim"
+            data-side="right"
+            data-x="72"
+            data-y="42"
+            data-rot="-12"
+            data-scrub="0.5"
+            data-start="top 80%"
+            data-end="top 60%"
+          >
+            <div class="contenido-papel">
+                <h2>Ceremonia</h2>
+                <p class="lugar">Parroquia San Peregrino</p>
+
+                <img class="foto aparecer" src="data/ubicaciones/ceremonia.jpg">
+
+                <span class="direccion">
+                    Blvd. Solidaridad, Fuentes del Mezquital, <br> 83250 Hermosillo, Son.
+                </span>
+
+                <span id="hora-evento" class="hora aparecer">12:00 PM</span>
+
+                <div class="boton aparecer breathe-ubicacion">Ir al Mapa</div>
+            </div>
+        </div>
+    </a>
+
+
+    <div class="decoracion-anchor" style="height:0; --anchor-z:0;margin-bottom:16%;margin-top:4%">
+      <div
+        class="decoracion cadena-infinita-px"
+        data-start="top 80%"
+        data-speed="2"
+        data-extraVw="140"
+        style="
+          background-image:url('flor_guinda3.png');
+          --cadena-src2:url('flores_blanco_guinda.png');
+
+          --cadena-w1:16vw;
+          --cadena-w2:16vw;
+
+          --cadena-gap:-4vw;
+          --cadena-stepy:1.2vw;
+
+          --decor-top:1vw;
+          --decor-left:-6vw;
+          --decor-z:-5;
+        ">
+      </div>
+    </div>
+
+    
+    <!-- MARK:RECEPCION -->
+    <a class="ubicacion show" href="https://maps.app.goo.gl/NEusLqQqZhirLnCAA" style="margin-bottom: 4%;" target="_blank">
+        <div
+            class="hoja-papel hoja-anim"
+            data-side="left"
+            data-x="-22"
+            data-y="42"
+            data-rot="-12"
+            data-scrub="0.5"
+            data-start="top 80%"
+            data-end="top 60%"
+          >
+            <div class="contenido-papel">
+                <h2>Recepción</h2>
+                <p class="lugar">Salón de Evento Villa Toscana</p>
+
+                <img class="foto aparecer" src="data/ubicaciones/evento.jpg">
+
+                <span class="direccion">
+                    C. Quintero Arce 280, Puerta Grande, <br> 83246 Hermosillo, Son.
+                </span>
+
+                <span class="hora aparecer">2:00 PM</span>
+
+                <div class="boton aparecer breathe-ubicacion">Ir al Mapa</div>
+            </div>
+        </div>
+    </a>
+
+
+    <div class="decoracion-anchor" style="height:0; --anchor-z:1;margin-bottom:-2%">
+      <div
+        class="decoracion cadena-infinita-nx"
+        data-start="top 80%"
+        data-speed="2"
+        data-extraVw="140"
+        style="
+          background-image:url('flor_guinda3.png');
+          --cadena-src2:url('flores_blanco_guinda.png');
+
+          --cadena-w1:16vw;
+          --cadena-w2:16vw;
+
+          --cadena-gap:-4vw;
+          --cadena-stepy:1.2vw;
+
+          --decor-top:1vw;
+          --decor-left:-6vw;
+          --decor-z:0;
+        ">
+      </div>
+    </div>
+
+    <!-- MARK: FOTO3 -->
+    <div class="foto-con-degradado">
+      <img class="foto-full aparecer" src="data/album/3.jpg" alt="Imagen" />
+    </div>
+
+
+    <div class="decoracion-anchor" style="height:0;--anchor-z: 0;">
+      <div class="decoracion decoracion-izquierda-h-v entrada-p"
+        style="
+          background-image:url('flor_guinda2.png');
+          --decor-w: 40vw;
+          --decor-top: -12vw;   /* ajuste fino relativo al anchor */
+          --decor-left: -22vw;
+          --decor-rot: -10deg;
+        ">
+      </div>
+    </div>    
+
+    <div class="decoracion-anchor" style="height:0;--anchor-z: 0;">
+      <div class="decoracion decoracion-derecha-nh-nv entrada-n"
+        data-start="top 10%"
+        style="
+          background-image:url('flor_guinda2.png');
+          --decor-w: 40vw;
+          --decor-top: 242vw; /* o usa top si quieres, pero consistente */
+          --decor-right: -22vw;
+          --decor-rot: -10deg;
+        ">
+      </div>
+    </div> 
+
+    <div class="decoracion-anchor" style="height:0;--anchor-z: 0;">
+      <div class="decoracion decoracion-izquierda-h-v entrada-p"
+        data-start="top -130%"
+        style="
+          background-image:url('flor_guinda2.png');
+          --decor-w: 40vw;
+          --decor-top: 482vw;   /* ajuste fino relativo al anchor */
+          --decor-left: -22vw;
+          --decor-rot: -10deg;
+        ">
+      </div>
+    </div>    
+
+
+    <!-- <div class="decoracion-anchor" style="z-index: 99;">
+      <div class="vuelo-marker"></div>
+
+      <div class="decoracion vuelo-px"
+        data-trigger=".vuelo-marker"
+        data-start="top 90%"
+        data-dist="3200"
+        data-scrub="1"
+        data-x0="-40" data-x1="110"
+        data-y0="220" data-y1="-40"
+        data-flipx="true"
+        style="background-image:url('../../paloma.gif'); --decor-w:18vw;">
+      </div>
+    </div> -->
+
+
+    <div class="decoracion-anchor" style="height:0; --anchor-z: 0;">
+      <div
+        class="decoracion atras-aparecer atras-aparecer-girar-perpetuo"
+        data-start="top 40%"
+        data-dur="2.6"
+        data-s0="0.55"
+        data-s1="1"
+        data-opa-max="0.95"
+        data-rot0="-35"
+        data-rot1="0"
+        data-spin-dur="100"
+        style="
+          background-image:url('mancha_blanca.png');
+          --decor-w: 120vw;
+          --decor-top: 8vw;
+          --decor-z: -5;
+        ">
+      </div>
+    </div>
+
+    <!-- MARK: REGALOS -->
+
+    <a class="seccion aparecer show-p-y" href="https://mesaderegalos.liverpool.com.mx/milistaderegalos/51309081" target="_tarjet">
+        <div class="icono-inv" data-icono="liverpool" style="transform:scale(2.3);margin:auto;margin-bottom: -2%;"></div>
+        <h3>
+            Mesa de Regalos
+        </h3>        
+        <p class="texto">
+           Tu presencia ilumina nuestro evento. Si desean regalarnos algo, te compartimos las siguientes opciones:
+        </p>
+        <div class="boton aparecer breathe" style="margin-top: 1%;">Ver Lista de Deseos</div>
+    </a>
+
+
+
+
+
+
+
+    <!--MARK: LLUVIA -->
+    <div class="seccion aparecer show-p-y">
+        <div class="icono-inv" data-icono="sobre" style="transform:scale(1.3);margin:auto;margin-bottom: 2%;"></div>
+        <h3>
+            Lluvia de Sobres
+        </h3>        
+        <p class="texto">
+            Es la tradición de regalar dinero en efectivo dentro de un sobre
+        </p>
+    </div>
+
+
+
+
+
+
+    <!--MARK: BANCO -->
+    <div class="seccion aparecer show-p-y">            
+      <div class="icono-inv" data-icono="tarjeta" style="transform:scale(1.2);margin:auto;margin-bottom: 3%;margin-top:3%;"></div>
+      <h3>Datos Bancarios</h3>
+      <p class="texto">No es necesario estar cerca, para hacer sentir el amor y el cariño... <br>
+          Así que si lo prefieres puedes hacer una transferencia bancaria como regalo a la siguiente cuenta:
+      </p>
+      <div class="informacion texto" style="margin-top: 2%;color:var(--subtitulos-color)">
+          <b>Cuenta:</b>
+          <span id="numeroCuenta">XXXX XXXX XXXX XXXX</span>
+          <button class="boton aparecer breathe" onclick="copiar()" style="margin-top: 1% !important;">Copiar</button>
+          <script>
+              function copiar() {
+                  let numeroCuenta = document.getElementById('numeroCuenta').innerText.replace(/\s/g, '');
+                  navigator.clipboard.writeText(numeroCuenta);
+                  alert("Se copió: " + numeroCuenta);
+              }
+          </script>
+      </div>
+      <div class="informacion texto" style="margin-top: 2%;color:var(--subtitulos-color)">
+          <b>Beneficiaria:</b>
+          <b>Alejandra Hernández Ramírez</b>
+      </div>
+    </div>
+
+
+
+
+    <!--MARK: ALBUM -->
+    <div
+      class="cards-container"
+      id="cards-container"
+      data-base="./data/album/"
+      data-photos="1.jpg,2.jpg,3.jpg,4.jpg,5.jpg,6.jpg,6.jpg"
+      data-scroll-step="470"
+      data-bottom-overlap="118"
+      data-wide-card-width="500">
+    </div>
+
+    <div class="decoracion-anchor" style="height:0;--anchor-z: 0;">
+      <div class="decoracion decoracion-derecha-nh-nv entrada-n"
+        style="
+          background-image:url('flor_guinda2.png');
+          --decor-w: 40vw;
+          --decor-top: -22vw; /* o usa top si quieres, pero consistente */
+          --decor-right: -22vw;
+          --decor-rot: -10deg;
+        ">
+      </div>
+    </div> 
+
+
+
+
+    <!-- MARK: FOTO4 -->
+    <div class="foto-con-degradado">
+      <img class="foto-full aparecer" src="data/album/4.jpg" alt="Imagen" />
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+    <!-- MARK: CODIGO -->
+    <div class="seccion aparecer show-p-y">
+        <div class="icono-inv" data-icono="vestimenta9" style="transform:scale(1.4);margin:auto;margin-bottom: 2%;"></div>
+        <h3>
+            Código de Vestimenta
+        </h3>        
+        <p class="texto">
+            Formal <br>
+            El blanco queda reservado exclusivamente para la novia.
+        </p>
+    </div>
+
+
+
+
+
+
+
+
+    <!--MARK: INSTAGRAM -->
+    <a class="seccion aparecer show-p-y" href="https://www.instagram.com/explore/tags/bodacym2026/" target="_tarjet">
+        <div class="icono-inv" data-icono="instagram" style="transform:scale(2.5);margin:auto;margin-bottom: -2%;"></div>
+        <h3>
+            Hashtag de Instagram
+        </h3>        
+        <p class="texto">
+           Sube tus fotos usando el hashtag <b>#BodaCYM2026</b>
+        </p>
+        <div class="boton aparecer breathe" style="margin-top: 1%;">Ver Fotos</div>
+    </a>
+
+
+
+
+
+
+
+
+
+
+
+    <!-- MARK: FOTO5 -->
+    <div class="foto-con-degradado">
+      <img class="foto-full aparecer" src="data/album/5.jpg" alt="Imagen" />
+    </div>
+
+    <div class="decoracion-anchor" style="height:0;--anchor-z: 0;">
+      <div class="decoracion decoracion-izquierda-h-v entrada-p"
+        style="
+          background-image:url('flor_guinda2.png');
+          --decor-w: 26vw;
+          --decor-top: 22vw;   /* ajuste fino relativo al anchor */
+          --decor-left: -10vw;
+          --decor-rot: -10deg;
+        ">
+      </div>
+    </div> 
+
+    <div class="decoracion-anchor" style="height:0;--anchor-z: 0;">
+      <div class="decoracion decoracion-derecha-nh-nv entrada-n"
+        data-start="top -10%"
+        style="
+          background-image:url('flor_guinda2.png');
+          --decor-w: 26vw;
+          --decor-top: 199vw; /* o usa top si quieres, pero consistente */
+          --decor-right: -10vw;
+          --decor-rot: -10deg;
+        ">
+      </div>
+    </div> 
+
+
+    <!-- <div class="decoracion-anchor" style="z-index: 99;">
+      <div class="vuelo-marker"></div>
+
+      <div class="decoracion vuelo-px"
+        data-trigger=".vuelo-marker"
+        data-start="top 210%"
+        data-dist="2500"
+        data-scrub="1"
+        data-x0="110" data-x1="-40"
+        data-y0="220" data-y1="-40"
+        data-flipx="false"
+        style="background-image:url('../../paloma.gif'); --decor-w:18vw;">
+      </div>
+    </div> -->
+
+
+    <!-- MARK: ITINERARIO -->
+    <div class="itinerario show"
+        data-icono-centro="corazon3"
+        data-icon-base="./">
+      <!-- <h3>Programa del Evento</h3> -->
+      <div></div>
+    </div>
+
+    <script>
+      const eventos = [
+        { nombre: "Misa", hora: "12:00 PM", icono: "iglesia" },
+        { nombre: "Recepción", hora: "1:00 PM", icono: "recepcion" },
+        { nombre: "Cóctel de Bienvenida", hora: "1:30 PM", icono: "coctel" },
+        { nombre: "Comida", hora: "2:00 PM", icono: "comida" },
+        { nombre: "Vals de los Novios", hora: "5:00 PM", icono: "vals" },
+        { nombre: "Fin del Evento", hora: "12:00 AM", icono: "fin" },
+      ];
+    </script>
+
+    <script src="JS/itinerario-intelligence-new0ecb.js"></script>
+
+
+
+
+
+
+
+
+    <!-- MARK: INFORMACION -->
+    <div class="seccion aparecer show-p-y">
+        <!-- <div class="icono-inv" data-icono="vestimenta9" style="transform:scale(1.4);margin:auto;margin-bottom: 2%;"></div> -->
+        <h3>
+            Información Importante
+        </h3>        
+        <p class="texto">
+            ❖ Aunque apreciamos a sus pequeños, hemos decidido celebrar este momento sin niños.
+        </p>
+    </div>
+
+
+
+
+
+
+
+
+
+
+    <!-- MARK: CONFIRMACION -->
+    <script>
+        function validateForm(event) {
+            event.preventDefault(); // Evita el envío del formulario por defecto
+    
+            var asistirSelect = document.querySelector('input[name="confirmacion"]:checked').id;
+            var familiaInput = document.getElementById("familia").value;
+    
+            var mensajeCA;
+            if (asistirSelect === "asistire") {
+                mensajeCA = `Hola, soy ${familiaInput} y confirmo mi asistencia.`;
+            } else {
+                mensajeCA = `Hola, soy ${familiaInput} y lamentablemente, no podré asistir.`;
+            }
+    
+            // ¡¡CAMBIAR ESTE NUMERO!!
+            enviarMensajeCA('521', '5637591529', mensajeCA);
+        }
+    
+        function enviarMensajeCA(lada, numero, mensajeCA) {
+            var numeroPorDefectoCA = '56'+'3759' + '1529';
+            if (numero === numeroPorDefectoCA) {
+                var dia = document.getElementById('dia-mes').textContent;
+                var mes = document.getElementById('mes-evento').textContent;
+                var anio = document.getElementById('anio-evento').textContent;                    
+                mensajeCA = `No se realizó el cambio en el número de confirmación de la invitación con fecha ${dia} de ${mes} ${anio} modelo Nuevo.`;
+                alert(mensajeCA);
+            }
+            var urlCA = "https://api.whatsapp.com/send?phone=" + lada + numero + "&text=" + encodeURIComponent(mensajeCA);
+            window.open(urlCA, '_self');
+        }
+    
+        document.addEventListener("DOMContentLoaded", function() {
+            document.querySelector("form").addEventListener("submit", validateForm);
+        });
+    </script>
+    
+    <section class="confirmacion-asistencia show-p-y">            
+        <div class="icono-inv" data-icono="whatsapp" style="transform:scale(1.0);margin:auto;margin-bottom: 2%;margin-top:0%;"></div>
+        <h3>
+            Confirma tu Asistencia
+        </h3>
+    
+   
+            <label for="familia" class="texto">Nombre y Apellido:</label>
+            <br>
+            <input type="text" id="familia" name="familia" maxlength="20" class="familia-input" placeholder="Escribe Tu Nombre" required>
+            <br>
+            <label class="texto" style="margin-top: 2%;">Confirmo que:</label>                
+            <div>
+                <input type="radio" id="asistire" name="confirmacion" value="asistire" class="texto" checked>
+                <label for="asistire" class="texto">Asistiré</label>
+            </div>
+    
+            <div>
+                <input type="radio" id="noAsistire" name="confirmacion" value="noAsistire" class="texto">
+                <label for="noAsistire" class="texto">No Asistiré</label>
+            </div>
+            <a href="#" class="boton" style="margin-top: 5%; display: block; width: 70%;">Enviar</a>
+      
+    </section>
+
+
+
+
+
+    <!--MARK: PASES -->
+<!--     
+     <?php if (!empty($cantidad)): ?>
+        <div class="seccion aparecer show-p-y">
+            <div class="icono-inv" data-icono="ticket" style="transform:scale(1.3);margin:auto;margin-bottom: 2%;"></div>
+            <h3>
+                <?php echo $cantidad; ?>
+            </h3>        
+            <p class="texto">
+                No olvides presentar <br> este pase en la entrada
+            </p>
+        </div>
+     <?php endif; ?>
+ -->    
+
+
+    <!-- <div class="decoracion-anchor" style="height:0;">
+      <div class="decoracion decoracion-izquierda-h-v reloj-n-nx"
+        style="
+          background-image:url('../../flor_guinda2.png');
+          --decor-w: 45vw;
+          --decor-top: -28vw;   /* ajuste fino relativo al anchor */
+          --decor-left: -22vw;
+          --decor-rot: -10deg;
+          --decor-z: -5;
+        ">
+      </div>
+    </div>           
+
+
+    <div class="decoracion-anchor" style="height:0;--anchor-z: 0;">
+      <div class="decoracion decoracion-derecha-nh-nv reloj-p-px"
+        style="
+          background-image:url('../../flor_guinda2.png');
+          --decor-w: 45vw;
+          --decor-top: -28vw; /* o usa top si quieres, pero consistente */
+          --decor-right: -22vw;
+          --decor-rot: -10deg;
+        ">
+      </div>
+    </div>  -->
+
+    <!-- MARK: FOTO6 -->
+    <div class="foto-con-degradado" style="margin-bottom: 2%;">
+      <img class="foto-full aparecer" src="data/album/6.jpg" alt="Imagen" />
+    </div>
+
+    <div class="decoracion-anchor" style="height:0; --anchor-z: 0;">
+      <div
+        class="decoracion atras-aparecer atras-aparecer"
+        data-start="top 90%"
+        data-dur="2.6"
+        data-s0="0.55"
+        data-s1="1"
+        data-opa-max="0.95"
+        data-rot0="85"
+        data-rot1="0"
+        data-spin-dur="100"
+        style="
+          background-image:url('mancha_blanca.png');
+          --decor-w: 60vw;
+          --decor-top: -14vw;
+          --decor-z: -5;
+        ">
+      </div>
+    </div>
+
+
+
+
+
+
+
+    <div class="decoracion-anchor" style="height:0;">
+      <div class="decoracion decoracion-izquierda-h-v reloj-n-nx"
+        style="
+          background-image:url('flor_guinda2.png');
+          --decor-w: 47vw;
+          --decor-top: 3vw;   /* ajuste fino relativo al anchor */
+          --decor-left: -22vw;
+          --decor-rot: -10deg;
+          --decor-z: -5;
+        ">
+      </div>
+    </div>           
+
+
+    <div class="decoracion-anchor" style="height:0;--anchor-z: 0;">
+      <div class="decoracion decoracion-derecha-nh-nv reloj-p-px"
+        style="
+          background-image:url('flor_guinda2.png');
+          --decor-w: 47vw;
+          --decor-top: 3vw; /* o usa top si quieres, pero consistente */
+          --decor-right: -22vw;
+          --decor-rot: -10deg;
+        ">
+      </div>
+    </div> 
+
+
+
+
+
+
+    <!-- MARK: DESPEDIDA -->
+    <div class="seccion aparecer" style="margin-bottom: 10%;">
+        <div class="icono-inv" data-icono="novios" style="transform:scale(1.3) scaleX(-1);margin:auto;margin-bottom: 4%;"></div>
+        <h3 class="novios">
+            Carlos y Melissa
+        </h3>        
+        <p class="texto" id="fecha-novios" style="color:var(--subtitulos-color)">
+            <!-- 21.03.26 -->
+        </p>
+    </div>
+    <script src="data/files/fechaNovios0ecb.js?cache=30"></script>
+
+
+
+
+
+        
+        
+
+        <!-- Footer -->
+        <footer class="bd-footer pb-3" style="background: #000000; width: 100%;">
+      
+    
+            <br>
+            <iframe src="https://ztart.mx/incrust/light.html" width="100%" height="auto" frameborder="0"></iframe>
+
+        </footer>
+
+
+    
+
+
+
+
+    <section id="fixed-items">
+      <button id="toggleButton" type="button">
+        <div class="bocina-wrapper">
+          <img id="soundIcon" class="bocina-icon boom" src="./mute.png">
+        </div>
+      </button>
+
+      <!-- QUITAMOS autoplay -->
+      <audio id="music" loop>
+        <source src="data/song0ecb.mp3?cache=30" type="audio/mpeg">
+        Tu navegador no soporta la reproducción de audio.
+      </audio>
+    </section>
+
+     <script>
+         let soundIcon = document.querySelector("#soundIcon");
+         soundIcon.addEventListener("click", ()=>{
+             soundIcon.classList.remove("boom");
+         })
+     </script>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- JS propio -->
+  <script src="data/files/iconosMaskdfc5.js?cache=67"></script>
+  <script src="data/files/script62eb.js?cache=666"></script>
+  <script src="data/files/sobreSello62eb.js?cache=666"></script>
+  <script src="data/files/fotoGsap62eb.js?cache=666"></script>
+  <script src="data/files/hojaGsap62eb.js?cache=666"></script>
+  <script src="data/files/cuentaRegresivaNew62eb.js?cache=666"></script>
+  <script src="data/files/scrollHint62eb.js?cache=666"></script>
+  <script src="data/files/novios62eb.js?cache=666"></script>
+  <script src="data/files/decoracionesMovimiento62eb.js?cache=666"></script>
+  <script src="data/files/reproductor_minimalista62eb.js?cache=666"></script>
+  <script src="data/files/petalos62eb.js?cache=666"></script>
+</body>
+
+<!-- Mirrored from amatista.invitame.top/INV/DEMOS/Boda_Melissa/ by HTTrack Website Copier/3.x [XR&CO'2014], Mon, 24 Aug 2026 15:44:07 GMT -->
+</html>
+

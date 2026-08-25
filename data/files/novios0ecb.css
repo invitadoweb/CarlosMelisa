@@ -1,0 +1,183 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  display: flex;
+  justify-content: center;
+  text-shadow:
+    var(--v1s) var(--v1s) var(--ves) var(--shadow-color),
+    var(--v1s) var(--v0s) var(--ves) var(--shadow-color),
+    var(--v1s) var(--v2s) var(--ves) var(--shadow-color),
+    var(--v2s) var(--v1s) var(--ves) var(--shadow-color),
+    var(--v2s) var(--v0s) var(--ves) var(--shadow-color),
+    var(--v2s) var(--v2s) var(--ves) var(--shadow-color),
+    var(--v0s) var(--v1s) var(--ves) var(--shadow-color),
+    var(--v0s) var(--v0s) var(--ves) var(--shadow-color),
+    var(--v0s) var(--v2s) var(--ves) var(--shadow-color);
+}
+
+.seccion-boda {
+  min-height: 100svh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 1.5rem;
+  margin-top: clamp(-260px, -24svh, -140px);
+  margin-bottom: clamp(-170px, -14svh, -90px);
+}
+
+.boda-inner {
+  width: 100%;
+  text-align: center;
+}
+
+/* Título principal */
+.titulo-boda {
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  font-size: 10vw;
+  color: var(--color-principal);
+  width: 60%;
+  margin-top: 40% !important;
+  margin: auto;
+  margin-bottom: 1%;
+  font-family: "Newsreader", serif;
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.titulo-boda span {
+  font-size: 17vw;
+  font-family: "Carattere", cursive;
+  font-weight: 500;
+  margin-top: -4% !important;
+}
+
+
+/* Título principal */
+
+
+/* Nombres*/
+.nombres-boda {
+  font-family: "Carattere", cursive;
+  font-style: italic;
+  font-size: 9vw;
+  margin: 0 0 7.5vw;
+  color: var(--color-principal);
+}
+/* 
+
+ */
+/* ANILLOS: se conserva el comportamiento visual del modelo viejo */
+.anillos-wrapper {
+  position: relative;
+  width: 37vw;
+  height: 10vw;
+  margin: 0 auto 2.5rem;
+}
+
+.anillo {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20vw;
+  height: 20vw;
+}
+
+.anillo-izq {
+  left: 10%;
+}
+
+.anillo-der {
+  right: 10%;
+}
+
+/* FRASE: se conserva la fuente del modelo viejo */
+.frase-wrapper {
+  max-width: 90%;
+  margin: 0 auto;
+}
+
+.frase-invitacion {
+  margin: auto;
+  font-family: "Newsreader", serif;
+  font-size: 5vw;
+  line-height: 1.1;
+  margin-bottom: 1vw;
+  font-weight: 500;
+  width: 90%;
+  color: var(--textos-color);
+}
+
+.ornamento {
+  width: 50vw;
+  height: 10vw;
+  margin: 0 auto;
+}
+
+.icono-inv-novios {
+  display: block;
+
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+}
+.icono-img{
+  width: 70%;;
+}
+
+body.desktop-phone-preview .seccion-boda {
+  min-height: calc(100vw * 16 / 9);
+  padding: var(--seccion-boda-wide-padding, 9vw 6vw 11vw);
+  margin-top: var(--seccion-boda-wide-margin-top, clamp(-180px, -17svh, -110px));
+  margin-bottom: var(--seccion-boda-wide-margin-bottom, clamp(-150px, -14svh, -90px));
+}
+
+body.desktop-phone-preview .boda-inner {
+  max-width: 88vw;
+  margin: 0 auto;
+}
+
+body.desktop-phone-preview .titulo-boda {
+  width: 62%;
+}
+
+body.desktop-phone-preview .anillos-wrapper {
+  margin-bottom: 8vw;
+}
+
+body.desktop-phone-preview .frase-wrapper {
+  max-width: 86%;
+}
+
+@media (min-width: 1200px) and (orientation: landscape) {
+  body.desktop-phone-preview .seccion-boda {
+    padding: var(--seccion-boda-wide-padding-landscape, 8vw 6vw 10vw);
+    margin-top: var(--seccion-boda-wide-margin-top-landscape, clamp(-200px, -18svh, -125px));
+    margin-bottom: var(--seccion-boda-wide-margin-bottom-landscape, var(--seccion-boda-wide-margin-bottom, clamp(-150px, -14svh, -90px)));
+  }
+
+  body.desktop-phone-preview .boda-inner {
+    max-width: 84vw;
+  }
+
+  body.desktop-phone-preview .titulo-boda {
+    width: 58%;
+  }
+
+  body.desktop-phone-preview .frase-wrapper {
+    max-width: 82%;
+  }
+}

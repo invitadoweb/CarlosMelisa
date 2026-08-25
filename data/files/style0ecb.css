@@ -1,0 +1,881 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #ffffff;
+  padding: 0vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Contenedor general opcional (si lo usas en el HTML) */
+.cards-container {
+  --album-mobile-card-width: min(80vw, calc(100% - 24px));
+  --album-card-width: var(--album-mobile-card-width);
+  --album-visible-height: 0px;
+  --album-offset-bottom: 0px;
+  --album-bottom-overlap: 18px;
+  --album-frame-padding: clamp(10px, 3vw, 14px);
+  --album-frame-padding-bottom: clamp(24px, 7vw, 34px);
+  --album-frame-radius: clamp(8px, 1.5vw, 12px);
+  --album-photo-radius: clamp(6px, 0.8vw, 10px);
+
+  width: 100%;
+  min-height: var(--album-visible-height);
+  margin-top: 10%;
+  margin-bottom: calc(var(--separacion) + var(--album-offset-bottom) - var(--album-bottom-overlap));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  overflow: visible;
+}
+
+body.desktop-phone-preview .cards-container {
+  --album-wide-visible-width: min(400px, calc(var(--preview-width) - 30px));
+  --album-card-width: calc(var(--album-wide-visible-width) / var(--preview-scale));
+  --album-frame-padding: calc(12px / var(--preview-scale));
+  --album-frame-padding-bottom: calc(30px / var(--preview-scale));
+  --album-frame-radius: calc(10px / var(--preview-scale));
+  --album-photo-radius: calc(8px / var(--preview-scale));
+}
+
+/* Cada "carta" que se va pineando con ScrollTrigger */
+.card-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: clamp(14px, 6vw, 26px);
+  transform-origin: center center;
+  will-change: transform;
+}
+
+/* Rotaciones suaves estilo fotos sobre la mesa */
+.card-wrapper:nth-of-type(2n) {
+  transform: rotate(1.2deg);
+}
+.card-wrapper:nth-of-type(2n + 1) {
+  transform: rotate(-1.2deg);
+}
+.card-wrapper:nth-of-type(3n) {
+  transform: rotate(0deg);
+}
+
+/* Contenedor base de la tarjeta (sin altura fija) */
+.card-contents {
+  width: min(var(--album-card-width), 100%);
+  max-width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* MARCO POLAROID */
+.polaroid {
+  background: var(--polaroid-borde);
+  padding: var(--album-frame-padding);
+  padding-bottom: var(--album-frame-padding-bottom);
+  border-radius: var(--album-frame-radius);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+
+  /* 🔽 textura tipo papel */
+  background-image: url("../Fondos/dots-texture.png");
+  background-repeat: repeat;
+  background-size: var(--album-card-width) var(--album-card-width);
+  background-blend-mode: multiply; /* integra mejor la textura */
+  opacity: 0.98;                   /* toque realista */
+}
+
+
+/* FOTO DENTRO DEL MARCO */
+/* Aquí está la clave para que NO se recorte */
+.polaroid img {
+  display: block;
+  width: 100%;
+  height: auto;         /* altura automática según la imagen */
+  object-fit: contain;  /* se muestra completa, sin recortes */
+  border-radius: var(--album-photo-radius);
+  background: #fcfcfc;     /* por si sobra espacio alrededor */
+}
+
+/* Espacio extra al final para rematar el efecto de scroll */
+.spacer {
+  height: 100vh;
+  width: 100%;
+}
+
+
+
+
+
+
+
+/* MARK: FONDO */
+.contenido{
+    position: relative;
+    margin: auto;
+
+    background: var(--fondo);
+    background-size: contain;
+    background-position: center; 
+  
+    width: 100%;
+    padding: 0%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.contenido {
+  overflow-x: hidden;
+}
+
+
+
+/* MARK: DEGRADADO */
+.foto-con-degradado {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+    overflow: hidden;
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 1) 15%, rgba(0, 0, 0, 1) 85%, rgba(0, 0, 0, 0));
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 1) 15%, rgba(0, 0, 0, 1) 85%, rgba(0, 0, 0, 0));
+    margin-top: var(--separacion);
+}
+
+.foto-full {
+    width: 100%;
+    display: block;
+    will-change: transform, opacity; /* ayuda a que la animación sea suave */
+}
+
+
+.icono-img{
+  width: 70%;;
+}
+
+
+
+/* ============================
+   CONTENEDOR GENERAL
+   ============================ */
+
+.itinerario {
+  width: 100vw;
+  padding: 4vw 3.5vw 6vw;
+}
+
+/* título */
+.itinerario h3 {
+  margin: 0 0 4vw;
+}
+
+/* El <div> interno donde se inyecta el HTML con JS */
+.itinerario-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--altura-itinerario);
+  padding: 1.5vw 0;
+}
+
+/* Línea vertical central continua,
+   recortada para que no sobresalga en los extremos */
+.itinerario-timeline::before {
+  content: "";
+  position: absolute;
+  /* AJUSTA ESTOS DOS SI QUIERES QUE LA LÍNEA EMPIECE/TERMINE MÁS ARRIBA O ABAJO */
+  top: 8vw;       /* antes estaba en 0 */
+  bottom: 8vw;    /* antes estaba en 0 */
+  left: 50%;
+  width: 0.6vw;
+  transform: translateX(-50%);
+  background: var(--itinerario-linea-color);
+  opacity: 0.8;
+}
+
+/* ============================
+   FILAS Y COLUMNAS
+   ============================ */
+
+.fila-evento {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr; /* izquierda | centro | derecha */
+  align-items: center;
+}
+
+/* Columnas básicas */
+.col {
+  display: flex;
+  align-items: center;
+}
+
+/* acercar contenido hacia la línea central */
+.col-izquierda {
+  justify-content: flex-end;
+}
+
+.col-derecha {
+  justify-content: flex-start;
+}
+
+
+
+/* MARK: ITINERARIO */
+.icono-evento {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.circulo-icono {
+  width: var(--itinerario-circulo-size);
+  height: var(--itinerario-circulo-size);
+  border-radius: 50%;
+  background: var(--itinerario-circulo-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* ============================
+   TEXTO (NOMBRE + HORA)
+   ============================ */
+
+.texto-evento {
+  max-width: 30vw;
+  text-shadow: 
+  var(--v1s) var(--v1s) var(--ves) var(--shadow-color),
+  var(--v1s) var(--v0s) var(--ves) var(--shadow-color),
+  var(--v1s) var(--v2s) var(--ves) var(--shadow-color),
+  var(--v2s) var(--v1s) var(--ves) var(--shadow-color),
+  var(--v2s) var(--v0s) var(--ves) var(--shadow-color),
+  var(--v2s) var(--v2s) var(--ves) var(--shadow-color), 
+  var(--v0s) var(--v1s) var(--ves) var(--shadow-color),
+  var(--v0s) var(--v0s) var(--ves) var(--shadow-color),
+  var(--v0s) var(--v2s) var(--ves) var(--shadow-color);
+}
+
+/* cuando el texto está a la izquierda de la línea */
+.fila-evento .col-izquierda .texto-evento {
+  text-align: center;
+}
+
+/* cuando el texto está a la derecha de la línea */
+.fila-evento .col-derecha .texto-evento {
+  text-align: center;
+}
+
+.texto-evento .nombre {
+  font-size: var(--itinerario-evento-font-size);
+  font-weight: 700;
+  line-height: 1.0;
+  color: var(--itinerario-texto-color);
+  margin: 0;
+  font-family: "Cinzel", serif;
+}
+
+.texto-evento .hora {
+  font-size: var(--itinerario-hora-font-size);
+  margin: 0.5vw 0 0;
+  font-weight: 500;
+  color: var(--itinerario-texto-color);
+  font-family: "Tapestry", serif;
+}
+
+/* ============================
+   NODO CENTRAL (CORAZÓN)
+   ============================ */
+
+.col-centro {
+  justify-content: center;
+}
+
+.nodo-timeline {
+  position: relative;
+}
+
+.nodo-circulo {
+  width: 10vw;
+  height: 10vw;
+  border-radius: 50%;
+  border: 0.6vw solid var(--itinerario-color);
+  background: var(--itinerario-circulo-centro);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0vw var(--ancho-itinerario);
+}
+
+
+
+
+
+/* MARK: FAMILIA */
+.familia{
+    z-index: var(--contenido);
+    width: 95%;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    margin-top: var(--separacion);
+}
+
+.familia h3{
+  font-weight: 700;
+  margin-bottom: 1%;
+}
+
+.familia .nombre{
+    font-family: var(--textos-fuente);
+    font-weight:var(--textos-weight);
+    font-size: var(--textos);
+    color: var(--textos-color);
+    margin: 0;
+    line-height: 1;
+}
+
+/* MARK: SECCION*/
+.seccion{
+    z-index: var(--contenido);
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    margin-top: var(--separacion);
+    text-decoration: none !important;
+    width: var(--ancho-seccion);
+}
+
+h3{
+  font-weight: 600;
+  line-height: 1;
+  margin-bottom: 2%;
+  text-transform: var(--subtitulos-formato);
+  font-family: var(--subtitulos-fuente);
+  font-size: var(--subtitulos-size);
+  letter-spacing: var(--subtitulos-espacio-letras);
+  color: var(--subtitulos-color) !important;
+  text-shadow: 
+  var(--v1s) var(--v1s) var(--ves) var(--shadow-color),
+  var(--v1s) var(--v0s) var(--ves) var(--shadow-color),
+  var(--v1s) var(--v2s) var(--ves) var(--shadow-color),
+  var(--v2s) var(--v1s) var(--ves) var(--shadow-color),
+  var(--v2s) var(--v0s) var(--ves) var(--shadow-color),
+  var(--v2s) var(--v2s) var(--ves) var(--shadow-color), 
+  var(--v0s) var(--v1s) var(--ves) var(--shadow-color),
+  var(--v0s) var(--v0s) var(--ves) var(--shadow-color),
+  var(--v0s) var(--v2s) var(--ves) var(--shadow-color);
+}
+
+.seccion .texto{
+    font-family: var(--textos-fuente);
+    font-weight:var(--textos-weight);
+    font-size: var(--textos);
+    color: var(--textos-color);    
+    margin: 0;
+    margin: auto;
+    line-height: 1;
+    text-shadow: 
+      var(--v1s) var(--v1s) var(--ves) var(--shadow-color),
+      var(--v1s) var(--v0s) var(--ves) var(--shadow-color),
+      var(--v1s) var(--v2s) var(--ves) var(--shadow-color),
+      var(--v2s) var(--v1s) var(--ves) var(--shadow-color),
+      var(--v2s) var(--v0s) var(--ves) var(--shadow-color),
+      var(--v2s) var(--v2s) var(--ves) var(--shadow-color), 
+      var(--v0s) var(--v1s) var(--ves) var(--shadow-color),
+      var(--v0s) var(--v0s) var(--ves) var(--shadow-color),
+      var(--v0s) var(--v2s) var(--ves) var(--shadow-color);
+}
+
+.seccion .boton{
+  margin-top: 3% !important;
+  line-height: 1.0;
+  font-size: var(--boton);
+  font-weight: var(--boton-weight);
+}
+
+#numeroCuenta{
+  font-weight: 700;
+}
+
+.seccion .informacion{
+  display: flex;
+  flex-direction: column;
+}
+.seccion b{
+  font-weight: 700;
+}
+
+.seccion .novios{
+  font-family: "Newsreader", serif;
+  text-transform: none;
+  margin-bottom: 2%;
+  font-size: 7vw;
+  font-weight: 500;
+  z-index: 2 !important;
+}
+
+#fecha-novios{
+  font-family: "DM Serif Text", serif;
+  font-weight: 500;
+  font-size: 7vw;
+  z-index: 2 !important;
+}
+
+/* MARK: ICONOS */
+.icono-inv,.icono-padrinos {
+  width: var(--icono-inv-size);
+  height: var(--icono-inv-size);
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+}
+
+.icono-itinerario {
+  width: var(--icono-itinerario-size);
+  height: var(--icono-itinerario-size);
+
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+}
+
+/* NUEVO: Ícono del centro con máscara */
+.icono-centro {
+  width: var(--itinerario-icono-centro-size);
+  height: var(--itinerario-icono-centro-size);
+  background: var(--itinerario-icono-centro) !important;
+
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+
+  animation-name: respiracion-animacion;
+  animation-duration: 5s;              /* más lenta */
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  transform-origin: center;
+  margin-bottom: var(--itinerario-icono-centro-mb);
+}
+/* Animación de respiración */
+@keyframes respiracion-animacion {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  40% {
+    transform: scale(1.1);              /* se expande un poquito */
+    opacity: 1;
+  }
+
+  70% {
+    transform: scale(0.9);              /* vuelve lento */
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+/* MARK: UBICACION */
+:root{    
+    --papel-radio: 2.5vw;
+    --papel-padding: 5vw;
+}
+
+/* Contenedor principal */
+.hoja-papel{
+    position: relative;
+    margin: auto;
+    width: 100%;
+    border-radius: var(--papel-radio);
+    background-color: var(--papel-color);
+    box-shadow: var(--papel-sombra);
+    overflow: hidden; /* recorta la textura */
+}
+
+/* Textura del papel */
+.hoja-papel::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("../../papel1.png");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    opacity: 1; /* intensidad de la textura */
+    pointer-events: none;
+}
+
+/* Contenido encima del papel */
+.contenido-papel{
+    position: relative;
+    z-index: 1;
+    padding: var(--papel-padding);
+}
+
+/* Ajuste para que el enlace no se rompa visualmente */
+a.ubicacion{
+    text-decoration: none;
+    color: inherit;
+}
+
+.hoja-papel{
+  will-change: transform;
+}
+
+.ubicacion{
+    margin: auto;
+    text-align: center;
+    width: 85%;
+    display: flex;
+    flex-direction: column;
+    z-index: var(--contenido);
+    text-decoration: none;
+    margin-top: var(--separacion);
+    text-shadow: none;
+}
+
+.ubicacion h2{
+  font-family: var(--locacion-fuente);
+  font-size: var(--locacion-size) !important;
+  color: var(--ubicacion-texto-color);
+}
+
+.ubicacion .foto{
+    filter: invert(0%);
+    border-radius: 2vw;
+    width: 100% ;
+    margin-bottom: 1vw;
+    margin-top: 1vw;
+}
+
+.ubicacion .lugar{
+    font-family: var(--lugar-fuente);
+    font-weight: 700;
+    font-size: var(--lugar);
+    line-height: 1;
+    color: var(--ubicacion-texto-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin: 0;
+}
+
+.ubicacion .direccion{
+    font-family: var(--textos-fuente);
+    color: var(--ubicacion-texto-color);
+    font-size: var(--direccion);
+    line-height: 0.98;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin: 1vw;    
+}
+
+.ubicacion .hora{
+    font-family: var(--hora-fuente);
+    font-weight: 800;
+    color: var(--ubicacion-texto-color);
+    font-size: var(--hora);
+}
+
+.ubicacion .boton{
+  background: var(--boton-ubicacion-color);
+  color: var(--boton-ubicacion-texto-color);
+}
+
+
+
+
+
+
+
+
+
+
+/* MARK: Botones */
+.boton{
+    z-index: var(--contenido);
+    font-family: var(--hora-fuente);
+    font-size: var(--boton);
+    font-weight: var(--boton-weight);
+    text-shadow: none;
+    margin: auto;
+    margin-top: 1vw;
+    margin-bottom: 2vw;
+    background: var(--boton-color);
+    color: var(--boton-texto-color);
+    padding: 1vw;
+    border-radius: 2vw;
+    width: 35%;
+    border: 0.0vw solid var(--boton-texto-color);
+}
+
+
+.boton {
+    position: relative;
+    overflow: visible;
+}
+
+/* Resplandor respiración */
+.boton.breathe::before {
+    content: "";
+    position: absolute;
+    inset: -0.6vw;
+    border-radius: 2.5vw;
+    background: var(--boton-color);
+    filter: blur(1.3vw);
+    opacity: 0;
+    z-index: -1;
+    animation: glow-breathe 4.2s ease-in-out infinite;
+}
+
+.boton.breathe-ubicacion::before {
+    content: "";
+    position: absolute;
+    inset: -0.5vw;
+    border-radius: 2.5vw;
+    background: var(--boton-ubicacion-color);
+    filter: blur(1.7vw);
+    opacity: 0;
+    z-index: -1;
+    animation: glow-breathe 6.2s ease-in-out infinite;
+}
+
+/* Animación respiración */
+@keyframes glow-breathe {
+    0% {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+    50% {
+        opacity: 0.99;
+        transform: scale(0.86);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+}
+
+
+
+
+
+
+
+/* MUSICA */
+#toggleButton {
+    position: fixed;
+    z-index: var(--musica);
+}
+
+
+
+/* MARK: Bocina */
+.bocina-wrapper {
+    position: fixed;
+    right: var(--bocina-posicion);
+    bottom: var(--bocina-posicion);
+    /* BOCINA EN MEDIO */
+    /* left: 44.7vw;
+    bottom: 1vw; */
+    width: var(--bocina-tamanio);
+    height: var(--bocina-tamanio);
+    border-radius: 50%;
+    background-color: var(--bocina-fondo); /* Fondo blanco circular */
+    padding: 0.2vw;
+    box-shadow: 0vw 0vw 0.2vw 0vw rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.bocina-icon {
+    width: 100%;
+    height: 100%;
+
+    mask-size: contain;
+    mask-repeat: no-repeat;
+    mask-position: center;
+    -webkit-mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+}
+
+
+
+
+/* Oculta SOLO la bocina (no transformes el padre) */
+.bocina-wrapper{
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+
+.bocina-wrapper.reproductor-visible{
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Asegura que esté arriba */
+#toggleButton{
+  z-index: 9999;
+}
+
+.boom {
+    animation: 1.5s boom infinite;
+}
+
+@keyframes boom {
+    0% {
+        transform: scale(0.94);
+    }
+
+    50% {
+        transform: scale(1);
+    }
+
+    100% {
+        transform: scale(0.94);
+    }
+}
+
+
+
+
+/* MARK: CONFIRMACION */
+
+.confirmacion-asistencia{
+    text-align: center;
+    width: 90%;
+    margin: auto;
+    margin-bottom: 2%;
+    margin-top: var(--separacion);
+}
+
+.confirmacion-asistencia form{
+    margin: auto;
+    margin-top: 2%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--textos-color);
+    font-size: var(--textos);
+    font-family: var(--textos-fuente);
+}
+
+
+.confirmacion-asistencia .familia-input{
+    border-radius: 2vw;
+    width: 60%;
+    border: 0.4vw solid var(--input-borde-color);
+    margin-top: 1%;
+    padding: 0.7vw;
+    background: var(--input-fondo-color);
+    color: var(--input-texto-color);
+    font-size: 3vw;
+}
+
+.confirmacion-asistencia .familia-input::placeholder {
+  color: var(--input-placeholder-color);
+  opacity: 0.8;
+}
+
+.confirmacion-asistencia select{
+    border-radius: 2vw;
+    font-size: 3vw;
+    text-align: center;
+    width: 60%;
+}
+
+.mensaje{
+    border-radius: 2vw;
+    border: 0.4vw solid var(--input-borde-color) !important;
+    background: var(--input-fondo-color);
+    color: var(--input-texto-color);
+    font-size: 3vw !important;
+    width: 80%;
+    height: 6em;
+    display: block;
+    margin: 0 auto;
+    padding: 2vw;
+    margin-top: 2vw;
+}
+
+
+
+
+
+/* MARK: FOOTER */
+.footer-luxe{
+  width: 100%;
+  padding: 2vw 1vw 4vw 1vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+
+  /* Ajusta a tu diseño */
+  background: var(--footer-color);
+  border-top: 0.5vw solid rgba(0,0,0,0.08);
+}
+
+.footer-luxe__link{
+  font-size: var(--footer-font-size);
+  line-height: 1.2;
+  text-decoration: none;
+  color: var(--footer-texto-color);
+  transition: transform .15s ease, opacity .15s ease;
+}
+
+.footer-luxe__brand{
+  font-weight: 700;
+}
+
+.footer-luxe__link:hover{
+  opacity: .9;
+  transform: translateY(-0.4vw);
+}
+
+.footer-luxe__link:active{
+  transform: translateY(0vw);
+  opacity: .85;
+}
+
+.footer-luxe__link:focus-visible{
+  outline: 0.2vw solid rgba(0,0,0,0.35);
+  outline-offset: 0.4vw;
+  border-radius: clamp(6px, 0.8vw, 10px);
+}

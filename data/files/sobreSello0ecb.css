@@ -1,0 +1,386 @@
+/* =========================================================
+   VARIABLES GLOBALES
+   ========================================================= */
+
+:root {
+  /* COLOR BASE (R, G, B) 
+     LILA: 232, 203, 230;
+  */
+
+  --sobre-tapa-top: 0%;
+  --sobre-tapa-height: 60%;
+
+  /* SELLO */
+  --sobre-sello-size-vw: 38vw;
+  --sobre-sello-font-size-max: 36px;
+}
+
+/* =========================================================
+   SOBRE CON SELLO
+   ========================================================= */
+
+.sobre-sello {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* FONDO OSCURO DETRÁS DEL SOBRE */
+.sobre-sello-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: color-mix(
+    in srgb,
+    rgb(var(--sobre-color-rgb)) 20%,
+    black
+  );
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+/* CONTENEDOR DEL SOBRE */
+.sobre-sello-inner {
+  position: relative;
+  width: 100vw;
+  height: 100svh;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* =========================================================
+   FONDO DEL SOBRE (papel) + TEXTURA
+   ========================================================= */
+
+.sobre-sello-fondo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  /* degradado base */
+  background: linear-gradient(
+    to bottom,
+    rgba(var(--sobre-color-rgb), 0.75) 0%,
+    rgba(var(--sobre-color-rgb), 0.80) 20%,
+    rgba(var(--sobre-color-rgb), 0.90) 60%,
+    rgba(var(--sobre-color-rgb), 0.80) 80%,
+    rgba(var(--sobre-color-rgb), 0.99) 100%
+  );
+}
+
+/* textura encima del degradado del fondo */
+.sobre-sello-fondo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background-image: url("../../papel1.png");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+
+  mix-blend-mode: multiply;
+  opacity: 0.85;                /* aquí se nota */
+  filter: contrast(1.1) brightness(0.9);
+}
+
+/* =========================================================
+   TAPA (TRIÁNGULO + SELLO)
+   ========================================================= */
+
+.sobre-sello-tapa {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--sobre-tapa-height);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Base para ambas tapas */
+.sobre-sello-tapa-shape {
+  position: absolute;
+  inset: 0;
+
+  clip-path: polygon(
+    0 var(--sobre-tapa-top),
+    100% var(--sobre-tapa-top),
+    50% 100%
+  );
+}
+
+/* --- TAPA DE ATRÁS (borde/sombra) --- */
+.tapa-back {
+  background: color-mix(
+    in srgb,
+    rgb(var(--sobre-color-rgb)) 88%,
+    black
+  );
+
+  opacity: 0.7;
+  transform: translateY(1px);
+  z-index: 0;
+}
+
+/* --- TAPA PRINCIPAL (DEGRADADO) --- */
+.tapa-front {
+  /* degradado principal de la tapa */
+  background-image: linear-gradient(
+    to top,
+    color-mix(
+      in srgb,
+      rgb(var(--sobre-color-rgb)) 70%,
+      rgb(97, 0, 0) 30%
+    ) 0%,
+    rgb(var(--sobre-color-rgb)) 50%,
+    color-mix(
+      in srgb,
+      rgb(var(--sobre-color-rgb)) 90%,
+      white 10%
+    ) 100%
+  );
+
+  box-shadow:
+    0 20px 36px rgba(0, 0, 0, 0.30),
+    0 10px 18px rgba(0, 0, 0, 0.20);
+
+  z-index: 1;
+}
+
+/* TEXTURA SOLO EN LA TAPA FRONTAL */
+.tapa-front::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background-image: url("../../papel2.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+
+  mix-blend-mode: multiply;
+  opacity: 0.6;             /* aquí se nota más que el fondo */
+  filter: contrast(1.5) brightness(0.86);
+}
+
+/* Pliegue */
+.tapa-front::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 32px;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.55),
+    rgba(0, 0, 0, 0.00)
+  );
+
+  pointer-events: none;
+}
+
+/* =========================================================
+   SELLO
+   ========================================================= */
+
+.sello-sobre {
+  position: relative;
+  z-index: 2;
+  margin-bottom: -3.7vh;
+  pointer-events: auto;
+}
+
+.sello-sobre img {
+  display: block;
+  width: var(--sobre-sello-size-vw);
+  height: auto;
+  filter: var(--sello-color);
+}
+
+.sello-sobre-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--sello-fuente);
+  font-size: var(--sobre-sello-font-size-vw);
+  color: var(--sobre-sello-text-color);
+  letter-spacing: 0.1VW;
+  pointer-events: none;
+  margin-top: -8vw;
+  font-weight: 500;
+  text-shadow: none;
+}
+
+/* HINT */
+
+.sello-hint {
+  margin-top: 0.6rem;
+  text-align: center;
+  font-size: 3.6vw;
+  max-width: 70vw;
+  color: var(--texto-toca-color);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .35s ease;
+  text-shadow: none;
+}
+
+.sobre-sello-pase{
+  position: absolute;
+  bottom: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+
+  width: 75%;
+  text-align: center;
+
+  font-family: var(--fuente-principal, serif);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 5vw;
+  color: var(--texto-toca-color);
+  text-shadow: none;
+  pointer-events: none;
+  opacity: 1;
+}
+
+
+@media (min-width: 768px) {
+  .sello-hint {
+    font-size: 16px;
+  }
+}
+
+.sello-hint.visible {
+  opacity: 1;
+  animation: hintBreath 1.8s ease-in-out infinite;
+}
+
+/* Animación del hint */
+@keyframes hintBreath {
+  0% {
+    opacity: 0.25;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0.25;
+    transform: scale(0.9);
+  }
+}
+
+
+/* =========================================================
+   TRIÁNGULO INFERIOR (SOLAPA ABAJO) - SIN TOCAR HTML
+   ========================================================= */
+
+
+:root{
+  --sobre-triangulo-bottom-height: 90%;
+}
+
+.sobre-sello-triangulo-bottom{
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  height: var(--sobre-triangulo-bottom-height);
+  pointer-events: none;
+
+  clip-path: polygon(0 100%, 100% 100%, 50% 0);
+
+  background-image:
+    url("../../papel1.png"),
+    linear-gradient(
+      to bottom,
+      rgb(var(--sobre-color-rgb)) 55%,
+      color-mix(in srgb, rgb(var(--sobre-color-rgb)) 92%, white 8%) 100%
+    );
+
+  background-size: cover;
+  background-blend-mode: multiply;
+
+  box-shadow:
+    0 -18px 34px rgba(0,0,0,0.18),
+    0 -8px 16px rgba(0,0,0,0.12);
+
+  opacity: 0.85;
+  z-index: 1;
+}
+
+
+
+body.desktop-phone-preview .sobre-sello {
+  --sobre-sello-size-vw: min(19vw, 285px);
+  --sobre-sello-font-size-vw: clamp(44px, 4vw, 78px);
+  /* Ajuste fino vertical del sello en preview horizontal */
+  --sobre-sello-offset-y: clamp(-46px, -3.3vh, -24px);
+  inset: 0;
+  z-index: 6000;
+}
+
+body.desktop-phone-preview .sobre-sello-inner {
+  width: 100vw;
+  height: 100svh;
+}
+
+body.desktop-phone-preview .sobre-sello-tapa {
+  height: min(58svh, 58vw);
+}
+
+body.desktop-phone-preview .sobre-sello-triangulo-bottom {
+  height: min(92svh, 96vw);
+}
+
+body.desktop-phone-preview .sello-sobre {
+  margin-bottom: var(--sobre-sello-offset-y);
+}
+
+body.desktop-phone-preview .sello-sobre-text {
+  margin-top: clamp(-52px, -4vw, -28px);
+  letter-spacing: 0.04em;
+}
+
+body.desktop-phone-preview .sello-hint {
+  font-size: clamp(16px, 1.5vw, 24px);
+  max-width: min(70vw, 380px);
+}
+
+@media (min-width: 1200px) and (orientation: landscape) {
+  body.desktop-phone-preview .sobre-sello {
+    --sobre-sello-size-vw: min(17vw, 270px);
+    --sobre-sello-font-size-vw: clamp(42px, 3.5vw, 72px);
+    --sobre-sello-offset-y: clamp(-80px, -2.9vh, -122px);
+  }
+
+  body.desktop-phone-preview .sobre-sello-tapa {
+    height: min(56svh, 54vw);
+  }
+
+  body.desktop-phone-preview .sello-sobre {
+    margin-bottom: var(--sobre-sello-offset-y);
+  }
+
+  body.desktop-phone-preview .sello-sobre-text {
+    margin-top: clamp(-44px, -3.2vw, -24px);
+  }
+}
